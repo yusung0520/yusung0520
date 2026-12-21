@@ -1,10 +1,12 @@
 # 서울 정비구역 지도 실행 검증
 
+2026.03 개발 / 2026.11 개선 / 개인 프로젝트 / 풀스택 개발
+
 2026-11-21 로컬 실행 점검, 검색 UX 보완 및 실제 시연 자료를 정리했습니다. 테스트와 브라우저 결과는 작성자의 로컬 검증 기록 기준이며, GitHub 소스에서 해당 설정과 변경 내용을 확인할 수 있습니다.
 
-- **검증 소스:** [b01e631 · 실행 환경 및 검색 UX 정리](https://github.com/yusung0520/real-estate-redevelopment-platform/commit/b01e63166c0765241387d137081cfef448154c72)
+- **검증 소스:** [b01e631 / 실행 환경 및 검색 UX 정리](https://github.com/yusung0520/real-estate-redevelopment-platform/commit/b01e63166c0765241387d137081cfef448154c72)
 - **데이터 기준:** 2026-03-19 SQL 백업. 현재 정비사업 현황을 나타내지 않습니다.
-- **실행 환경:** JDK 17, Gradle Wrapper 8.12.1, Spring Boot 3.4.1, React/Vite, 별도 포트 3307의 MySQL 8.0.44
+- **실행 환경:** JDK 17, Gradle Wrapper 8.12.1, Spring Boot 3.4.1, React/Vite, 별도의 MySQL 8.0.44
 - **실제 자료:** [약 27초 시연 영상](https://raw.githubusercontent.com/yusung0520/yusung0520/main/docs/media/redevelopment-demo.mp4), 아래 캡처 4장
 
 ## 복원 후 확인한 데이터
@@ -63,9 +65,9 @@
 | 백엔드 Gradle build | 통과 | 빌드 및 실행 JAR 생성 |
 | `git diff --check` | 통과 | 변경 내용 공백 검사 |
 
-Gradle Wrapper JAR, 실행 권한, JUnit Platform launcher 의존성 및 기존 lint 오류를 정리했습니다. 테스트는 `test` 프로필의 인메모리 `jdbc:h2:mem:portfolio-test`를 사용하며 3306·3307 DB에 연결하지 않습니다. 기본 설정은 DDL 변경, SQL 초기화, 자동 수집을 비활성화합니다.
+Gradle Wrapper JAR, 실행 권한, JUnit Platform launcher 의존성 및 기존 lint 오류를 정리했습니다. 테스트는 `test` 프로필의 인메모리 `jdbc:h2:mem:portfolio-test`를 사용하며 실제 DB에 연결하지 않습니다. 기본 설정은 DDL 변경, SQL 초기화, 자동 수집을 비활성화합니다.
 
-**자동화 테스트 2개가 서비스 전체 기능을 보장하지는 않습니다.** 실제 지도·검색·상세 흐름은 복구 DB에 연결한 브라우저에서 별도로 확인했습니다. 실행 명령은 [프로젝트 README](https://github.com/yusung0520/real-estate-redevelopment-platform#로컬-실행-및-검증)에 있습니다.
+**자동화 테스트 2개가 서비스 전체 기능을 보장하지는 않습니다.** 실제 지도, 검색, 상세 흐름은 복구 DB에 연결한 브라우저에서 별도로 확인했습니다. 실행 명령은 [프로젝트 README](https://github.com/yusung0520/real-estate-redevelopment-platform#로컬-실행-및-검증)에 있습니다.
 
 ## 실제 화면
 
@@ -95,7 +97,7 @@ Gradle Wrapper JAR, 실행 권한, JUnit Platform launcher 의존성 및 기존 
 
 ### 실제 시연 영상
 
-[시연 영상 열기 · 약 27초](https://raw.githubusercontent.com/yusung0520/yusung0520/main/docs/media/redevelopment-demo.mp4)
+[시연 영상 열기 / 약 27초](https://raw.githubusercontent.com/yusung0520/yusung0520/main/docs/media/redevelopment-demo.mp4)
 
 원본 45초 녹화에서 시작 대기 18초를 줄인 웹 재생본입니다. 검색, 제3구역 선택, 날짜 확인, 타임라인 스크롤의 실제 UI와 순서는 유지했습니다. 빈 검색 결과 캡처는 후속 UX 보완 후 촬영했습니다.
 
@@ -113,3 +115,20 @@ Gradle Wrapper JAR, 실행 권한, JUnit Platform launcher 의존성 및 기존 
 - [상세 및 타임라인 화면](https://github.com/yusung0520/real-estate-redevelopment-platform/blob/main/frontend/src/pages/AreaDetailPage.jsx)
 - [목록 조회 조건](https://github.com/yusung0520/real-estate-redevelopment-platform/blob/main/backend/Real_estate_backend/src/main/java/com/yusung/realestateapi/backend/area/infra/AreaV3Repository.java)
 - [상세 응답 구성](https://github.com/yusung0520/real-estate-redevelopment-platform/blob/main/backend/Real_estate_backend/src/main/java/com/yusung/realestateapi/backend/area/application/AreaQueryService.java)
+
+## 서로 다른 두 자료를 한 지도에 올리기
+
+아버지의 재개발 컨설팅 업무를 보며 구역 경계와 사업 이력을 따로 찾아야 하는 불편을 알게 됐습니다. 구역을 누르면 언제 어떤 인가를 받았는지 바로 읽을 수 있게 만들었습니다.
+
+GeoJSON에서 구역별 경계와 중심 좌표를 계산하고 고유 식별자로 MySQL에 갱신했습니다. 서울시 정비사업 정보몽땅의 사업장과 진행 단계는 Jsoup으로 수집했습니다.
+
+## 같은 이름의 후보가 둘이면 연결을 보류합니다
+
+‘제3구역’과 ‘3구역’처럼 표기가 다른 이름을 통일하고 사업 유형을 나타내는 접미어를 제거했습니다. 완전히 일치하는 후보가 여러 개면 자동 연결하지 않습니다. 부분 일치 후보는 최소 점수를 충족해도 1위와 2위의 점수 차가 15점 미만이면 보류합니다.
+
+JPA 목록 쿼리에서 사업장과 구역이 모두 존재하는지 확인했습니다. 사업장에만 남아 있던 고유 구역 ID 6개를 제외했습니다. 단계 이력은 구역 ID와 단계 번호로 찾아 갱신합니다.
+
+## 관련 코드와 변경 이력
+
+- [경계 가공](https://github.com/yusung0520/real-estate-redevelopment-platform/blob/main/backend/Real_estate_backend/src/main/java/com/yusung/realestateapi/backend/area/application/AreaV3ImportService.java)
+- [이름 매칭](https://github.com/yusung0520/real-estate-redevelopment-platform/blob/main/backend/Real_estate_backend/src/main/java/com/yusung/realestateapi/backend/integration/cleanup/application/CleanupCafeAreaAutoMatchService.java)

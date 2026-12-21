@@ -1,0 +1,14 @@
+{
+  "name": "na-yusung-portfolio",
+  "private": true,
+  "scripts": {
+    "site": "cd .. && node source/site.cjs",
+    "pdf": "cd .. && node source/pdf.cjs",
+    "build": "npm run site && npm run pdf"
+  },
+  "dependencies": {
+    "pdf-lib": "1.17.1",
+    "playwright": "1.62.1",
+    "sharp": "0.35.5"
+  }
+}
