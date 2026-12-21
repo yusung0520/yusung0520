@@ -44,13 +44,10 @@ const pulls = {
 }
 const pullLinks = repo => Object.entries(pulls[repo]).map(([n,t])=>[`#${n}  ${t}`,pr(repo,n)])
 const pdf = 'Na_Yusung_Fullstack_Portfolio.pdf'
-const intro = [
-  '일상에서 발견한 불편함을 직접 서비스로 구현하는 풀스택 개발자 나유성입니다.',
-  'React를 활용한 웹 개발부터 Spring Boot 기반 서버 개발, AWS 인프라 구축과 배포까지 경험했습니다.'
-]
+const intro = '신입 풀스택 개발자 나유성'
 const email = 'yusung052077@gmail.com'
 const website = 'https://yusung0520.github.io/yusung0520/'
-const contacts = [[email, 'mailto:'+email], ['github.com/yusung0520', user], [website.slice(8,-1), website]]
+const contacts = [[email, 'mailto:'+email]]
 const chartReview = '팀원의 코드 리뷰를 계기로 조회 기간과 서비스를 변경해도 응답 시간 차트에 같은 표본이 표시되는 문제를 확인했습니다. 조회 조건별로 표본을 분리하고 차트와 최댓값이 동일한 데이터를 사용하도록 수정했습니다.'
 const school = '순천향대학교 의료IT공학과'
 const lab = '컴퓨터네트워크 연구실(CC Lab) 학부연구생'

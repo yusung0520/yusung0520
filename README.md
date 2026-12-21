@@ -1,13 +1,32 @@
 <img src="assets/profile-header.svg" width="100%" alt="Na Yusung | Full-Stack Developer">
 
-# 나유성 | Full-Stack Developer
+# 신입 풀스택 개발자 나유성
 
-일상에서 발견한 불편함을 직접 서비스로 구현하는 풀스택 개발자 나유성입니다.<br>
-React를 활용한 웹 개발부터 Spring Boot 기반 서버 개발, AWS 인프라 구축과 배포까지 경험했습니다.
+[yusung052077@gmail.com](mailto:yusung052077@gmail.com)
 
-[yusung052077@gmail.com](mailto:yusung052077@gmail.com) / [GitHub](https://github.com/yusung0520) / [웹 포트폴리오](https://yusung0520.github.io/yusung0520/) / [포트폴리오 PDF](https://yusung0520.github.io/yusung0520/Na_Yusung_Fullstack_Portfolio.pdf)
+[웹 포트폴리오](https://yusung0520.github.io/yusung0520/) / [포트폴리오 PDF](https://yusung0520.github.io/yusung0520/Na_Yusung_Fullstack_Portfolio.pdf) / [서울 정비구역 지도 시연 / 27초](https://yusung0520.github.io/yusung0520/redevelopment.html#demo) / [Sporty 팀 시연 / 1분 33초](https://yusung0520.github.io/yusung0520/sporty.html#demo)
 
-[서울 정비구역 지도 시연 / 27초](https://yusung0520.github.io/yusung0520/redevelopment.html#demo)　 [Sporty 팀 시연 / 1분 33초](https://yusung0520.github.io/yusung0520/sporty.html#demo)
+## Profile
+
+순천향대학교 의료IT공학과 / 컴퓨터네트워크 연구실(CC Lab) 학부연구생 (2025.06 ~ 2026.12)
+
+- LG CNS AM INSPIRE CAMP 6기 / 2027년 1월 수료 예정
+- NAVER Cloud Academy 소버린 AI Literacy 과정 / PetCheck 백엔드와 RAG 서버 개발
+
+<details>
+<summary>기술과 적용 경험</summary>
+
+| 분야 | 기술 | 적용 사례 |
+| --- | --- | --- |
+| Frontend | React, JavaScript, TypeScript, Next.js | 서울 정비구역 지도와 모두타 관리자 웹 목업 |
+| Backend | Java, Spring Boot, Spring Data JPA, Python, FastAPI | 서울 지도와 냉장고의 REST API, PetCheck 원료 추출 및 상담 |
+| Database | MySQL, MariaDB, PostgreSQL, Redis | 서울 지도와 PetCheck 데이터 저장, Sporty의 Redis 실행 환경 |
+| Cloud & Infrastructure | AWS, Docker, Kubernetes, Terraform, Linux | Sporty 배포, 모두타 인프라 코드와 로컬 검사 |
+| DevOps | Git, GitHub, GitHub Actions | 모두타 협업 규칙 정리와 Docker 실행 검증 자동화 |
+| Messaging & Monitoring | Kafka, Micrometer Tracing, Zipkin | Sporty 메시징 환경과 HTTP 요청 추적 |
+| AI | ResNet50, RAG, OCR, OpenAI API, Streamlit | 피부 이미지 분류 연구, PetCheck 성분 분석, 레시피 추천 |
+
+</details>
 
 ## 프로젝트
 
@@ -21,24 +40,7 @@ React를 활용한 웹 개발부터 Spring Boot 기반 서버 개발, AWS 인프
 
 모두타는 LG CNS AM INSPIRE CAMP 최종 프로젝트입니다. 지자체별 GitOps 배포는 설계 단계이며, [Kafka 전용 EC2 코드](https://github.com/MoDuTa/infra/pull/13)는 2026.12.21 기준 검토 중입니다. 관리자 웹 백엔드 연동, AWS 배포와 부하 테스트는 예정입니다.
 
-## 기술과 적용 경험
-
-| 분야 | 기술 | 적용 사례 |
-| --- | --- | --- |
-| Frontend | React, JavaScript, TypeScript, Next.js | 서울 정비구역 지도와 모두타 관리자 웹 목업 |
-| Backend | Java, Spring Boot, Spring Data JPA, Python, FastAPI | 서울 지도와 냉장고의 REST API, PetCheck 원료 추출 및 상담 |
-| Database | MySQL, MariaDB, PostgreSQL, Redis | 서울 지도와 PetCheck 데이터 저장, Sporty의 Redis 실행 환경 |
-| Cloud & Infrastructure | AWS, Docker, Kubernetes, Terraform, Linux | Sporty 배포, 모두타 인프라 코드와 로컬 검사 |
-| DevOps | Git, GitHub, GitHub Actions | 모두타 협업 규칙 정리와 Docker 실행 검증 자동화 |
-| Messaging & Monitoring | Kafka, Micrometer Tracing, Zipkin | Sporty 메시징 환경과 HTTP 요청 추적 |
-| AI | ResNet50, RAG, OCR, OpenAI API, Streamlit | 피부 이미지 분류 연구, PetCheck 성분 분석, 레시피 추천 |
-
-## 연구와 교육
-
-순천향대학교 의료IT공학과 / 컴퓨터네트워크 연구실(CC Lab) 학부연구생 (2025.06 ~ 2026.12)
-
-- LG CNS AM INSPIRE CAMP 6기 / 2027년 1월 수료 예정
-- NAVER Cloud Academy 소버린 AI Literacy 과정 / PetCheck 백엔드와 RAG 서버 개발
+## 연구
 
 한국통신학회 학술대회 논문 3편의 제1저자입니다.
 

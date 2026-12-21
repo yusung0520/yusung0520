@@ -2,7 +2,7 @@
 const {writeFileSync}=require('node:fs')
 const {projects,papers,school,lab,lg,naver,skills,leadership,intro,contacts,website,pdf,url,pr,pullLinks,stats}=require('./content.cjs')
 const cases=require('./cases.cjs')
-const contactBar = (compact=false) => `<div class="contact">${contacts.map(([label,href],i)=>`<a href="${href}">${compact?[label,'GitHub','웹 포트폴리오'][i]:label}</a>`).join('')}</div>`
+const contactBar = () => `<div class="contact">${contacts.map(([label,href])=>`<a href="${href}">${label}</a>`).join('')}</div>`
 const pad=n=>String(n).padStart(2,'0')
 const links=items=>items.map(([t,u])=>`<a href="${u}">${t}<span aria-hidden="true"> ↗</span></a>`).join('\n')
 const img=([src,alt])=>`<img src="media/${src}" alt="${alt}" loading="lazy">`
@@ -35,21 +35,27 @@ function layout(id,title,desc,body){
 <header class="top">
 <a class="brand" href="index.html">Na Yusung</a>
 <nav aria-label="주 메뉴">
-<a href="index.html#work">프로젝트</a><a href="index.html#about">소개</a>
+<a href="index.html#about">프로필</a><a href="index.html#work">프로젝트</a>
 <a href="${pdf}" download>PDF 다운로드</a><a href="${url.user}">GitHub ↗</a>
 </nav></header>
 <main id="main">${body}</main>
-<footer><a href="index.html">나유성 / Full-Stack Developer</a>${contactBar(true)}<a href="#main">맨 위로 ↑</a></footer>
+<footer><a href="index.html">나유성 / Full-Stack Developer</a>${contactBar()}<a href="#main">맨 위로 ↑</a></footer>
 </body></html>`
  writeFileSync('docs/'+id+'.html',doc+'\n')
 }
-layout('index','신입 풀스택 개발자 포트폴리오',intro.join(' '),`
+layout('index','신입 풀스택 개발자 포트폴리오',intro,`
 <section class="cover">
 <div class="mast">
 <h1 aria-label="Portfolio"><span>PORT</span><span>FOLIO.</span></h1>
-<div class="identity"><h2>나유성</h2><strong>Full-Stack Developer</strong><p>신입 풀스택 개발자</p><span>DECEMBER 2026</span></div>
+<div class="identity"><h2 lang="en">Na Yusung</h2><strong lang="en">Full-Stack Developer</strong><span>DECEMBER 2026</span></div>
 </div>
-<div class="deck"><div><p>${intro.join('<br>')}</p>${contactBar()}</div><a href="#work">프로젝트 보기 ↓</a></div>
+<div class="deck"><div><p>${intro}</p>${contactBar()}</div><a href="#work">프로젝트 보기 ↓</a></div>
+</section>
+<section id="about" class="block">
+<div class="sectiontitle"><h2>Profile.</h2><span>NA YUSUNG</span></div>
+<div class="split"><div><h3>${school}</h3><p>${lab}<br>2025.06 ~ 2026.12</p></div>
+<div><h3>${lg}</h3><p>2027년 1월 수료 예정</p><h3>${naver}</h3><p>PetCheck 백엔드와 RAG 서버 개발</p></div></div>
+<div class="skills">${skills.map(([area,list,d])=>`<div><b>${area.replaceAll("&","&amp;")}</b><strong>${list}</strong><span>${d}</span></div>`).join('\n')}</div>
 </section>
 <span id="projects"></span>
 <section id="work" class="block">
@@ -59,12 +65,6 @@ ${projects.map((p,i)=>`<a class="project" href="${p.id}.html">
 <h3>${p.title}</h3><strong>${p.role}</strong>
 <p>${p.service}</p><p>${p.result}</p><span class="open">구현 과정 보기 ↗</span></div>
 ${preview(p)}</a>`).join('\n')}
-</section>
-<section id="about" class="block">
-<div class="sectiontitle"><h2>Profile.</h2><span>NA YUSUNG</span></div>
-<div class="split"><div><h3>${school}</h3><p>${lab}<br>2025.06 ~ 2026.12</p></div>
-<div><h3>${lg}</h3><p>2027년 1월 수료 예정</p><h3>${naver}</h3><p>PetCheck 백엔드와 RAG 서버 개발</p></div></div>
-<div class="skills">${skills.map(([area,list,d])=>`<div><b>${area.replaceAll("&","&amp;")}</b><strong>${list}</strong><span>${d}</span></div>`).join('\n')}</div>
 </section>
 <section class="block" id="research">
 <div class="sectiontitle"><h2>Research.</h2><span>한국통신학회 학술대회 논문 3편 제1저자</span></div>
@@ -140,13 +140,27 @@ const highlights = [
 ]
 writeFileSync('README.md',`<img src="assets/profile-header.svg" width="100%" alt="Na Yusung | Full-Stack Developer">
 
-# 나유성 | Full-Stack Developer
+# ${intro}
 
-${intro.join('<br>\n')}
+${md(contacts)}
 
-${md([[contacts[0][0],contacts[0][1]],['GitHub',url.user],['웹 포트폴리오',website],['포트폴리오 PDF',website+pdf]])}
+${md([['웹 포트폴리오',website],['포트폴리오 PDF',website+pdf],['서울 정비구역 지도 시연 / 27초',website+'redevelopment.html#demo'],['Sporty 팀 시연 / 1분 33초',website+'sporty.html#demo']])}
 
-[서울 정비구역 지도 시연 / 27초](${website}redevelopment.html#demo)　 [Sporty 팀 시연 / 1분 33초](${website}sporty.html#demo)
+## Profile
+
+${school} / ${lab} (2025.06 ~ 2026.12)
+
+- ${lg} / 2027년 1월 수료 예정
+- ${naver} / PetCheck 백엔드와 RAG 서버 개발
+
+<details>
+<summary>기술과 적용 경험</summary>
+
+| 분야 | 기술 | 적용 사례 |
+| --- | --- | --- |
+${skills.map(r=>'| '+r.join(' | ')+' |').join('\n')}
+
+</details>
 
 ## 프로젝트
 
@@ -159,18 +173,7 @@ ${projects.map((p,i)=>{
 
 모두타는 LG CNS AM INSPIRE CAMP 최종 프로젝트입니다. 지자체별 GitOps 배포는 설계 단계이며, [Kafka 전용 EC2 코드](${pr('infra',13)})는 2026.12.21 기준 검토 중입니다. 관리자 웹 백엔드 연동, AWS 배포와 부하 테스트는 예정입니다.
 
-## 기술과 적용 경험
-
-| 분야 | 기술 | 적용 사례 |
-| --- | --- | --- |
-${skills.map(r=>'| '+r.join(' | ')+' |').join('\n')}
-
-## 연구와 교육
-
-${school} / ${lab} (2025.06 ~ 2026.12)
-
-- ${lg} / 2027년 1월 수료 예정
-- ${naver} / PetCheck 백엔드와 RAG 서버 개발
+## 연구
 
 한국통신학회 학술대회 논문 3편의 제1저자입니다.
 

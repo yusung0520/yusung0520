@@ -37,7 +37,7 @@ nav {gap:clamp(16px,2.6vw,40px)}
 .deck>a {white-space:nowrap;font-size:15px}
 .contact {display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;min-width:0;font-size:15px;line-height:1.5}
 .contact a {overflow-wrap:anywhere;max-width:100%;min-width:0}
-.deck .contact {margin-top:20px;color:var(--sub)}
+.deck .contact {margin-top:10px;color:var(--sub)}
 footer .contact {gap:8px 20px;font-size:14px;color:var(--sub)}
 footer {flex-wrap:wrap}
 @media(max-width:940px){
@@ -126,10 +126,9 @@ body:has(dialog[open]) {overflow:hidden}
   nav {width:100%;gap:6px;flex-wrap:wrap;font-size:13px}
   .mast,.deck,.sectiontitle,.demo>div:first-child:not(.gallery) {flex-direction:column;align-items:flex-start;gap:20px}
   .mast h1 {font-size:26.5vw}
-  .identity {display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center}
-  .identity h2 {font-size:34px;grid-row:span 2;margin:0}
-  .identity strong {font-size:18px}
-  .identity p {font-size:13px}
+  .identity {display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+  .identity h2 {font-size:clamp(27px,7.6vw,34px);margin:0}
+  .identity strong {font-size:clamp(14px,3.8vw,18px)}
   .identity span {display:none}
   .deck p,.demo>div>p {max-width:none}
   .sectiontitle {gap:10px;padding-bottom:18px}

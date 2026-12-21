@@ -11,22 +11,22 @@ const three=arr=>`<div class="three">${arr.map(([a,b],i)=>`<div class="rule"><sp
 const table=(rows,code=false)=>`<table class="data">${rows.map(([a,b])=>`<tr><th class="${code?'code':''}">${a}</th><td>${b}</td></tr>`).join('')}</table>`
 const link=(name,href)=>[name,href]
 const pull=(name,repo,n)=>[name+' #'+n,pr(repo,n)]
-const page=(section,body,refs=[],dark=false,style='')=>slides.push({section,body,refs,dark,style})
+const page=(section,body,refs=[],style='')=>slides.push({section,body,refs,style})
 const [map,moduta,sporty,pet,fridge]=projects
 function start(p,left,cap,refs){
  const i=projects.indexOf(p)+1
  const media=i>3?`<figure><div class="phones">${p.shots.map(img).join('')}</div><figcaption>${cap}</figcaption></figure>`:figure(p.shots[0],cap)
  const heading=`<div class="row">${title('PROJECT  0'+i+'   /   '+p.team+'　 '+p.period,p.title)}
  <div class="role">개인 담당<br><strong>${p.role}</strong></div></div>`
- page('PROJECT  0'+i,heading+grid(left,media,'435px 1fr'),refs,true,'titlepage')
+ page('PROJECT  0'+i,heading+grid(left,media,'435px 1fr'),refs,'titlepage')
  if(slides.length!==p.page)throw Error('목차 페이지 번호 확인 / '+p.title)
 }
 const projectHeading=p=>'0'+(projects.indexOf(p)+1)+'   /   '+p.title
 page('DECEMBER 2026',`<div class="row">
 <h1>PORT<br>FOLIO.</h1>
-<div><h2>나유성</h2><h3>Na Yusung<br>Full-Stack Developer</h3></div></div>
-<p>${intro.join('<br>')}</p>`,
- [...contacts,link('프로젝트 목차','#p02')],true,'cover')
+<div lang="en"><h2>Na Yusung</h2><h3>Full-Stack Developer</h3></div></div>
+<p>${intro}</p>`,
+ contacts,'cover')
 const indexEntries=projects.map((p,i)=>[p.title,['개인 풀스택','인프라 파트장, 관리자 웹','AWS 배포와 요청 추적','백엔드 전반','팀장과 레시피 API'][i],p.page])
 indexEntries.push(['연구와 리더십','CC Lab과 학생회',17])
 page('PROFILE',title('PROFILE   /   신입 풀스택 개발자','나유성  /  Na Yusung')+`<div class="toc grow">
@@ -38,7 +38,7 @@ page('PROFILE',title('PROFILE   /   신입 풀스택 개발자','나유성  /  N
 ${skills.map(([area,list])=>`<p class="expertise"><strong>${area}</strong>　${list}</p>`).join('')}</div></div>
 <div class="stack" style="gap:0"><h2>프로젝트 목차</h2>
 ${indexEntries.map(([name,role,n])=>`<a href="#p${pad(n)}"><b>${name}</b><span>${role}</span><span class="indexnum">${pad(n)} →</span></a>`).join('')}</div></div>`,
- [link('GitHub 프로필',url.user),link('대표 프로젝트 코드',url.map)])
+ [link('대표 프로젝트 코드',url.map)])
 start(map,stack(
  '<p class="lead">구역 경계와 인가 날짜를<br>한 지도에서 확인합니다.</p>',
  '<p>아버지의 재개발 컨설팅 업무를 보며 위치와 사업 이력을 따로 찾는 불편을 알게 됐습니다. 공공데이터 수집부터 조회 API와 지도까지 혼자 구현했습니다.</p>',
@@ -58,7 +58,7 @@ page(projectHeading(map),title('REACT   /   KAKAO MAPS','구역을 선택하면 
  block('선택한 구역만 상세 조회','React에서 구역 ID로 상세 API를 호출하고 지도 경계와 상세 패널을 동시에 갱신했습니다.'),
  '<div class="rule"><h3>14개 기준 단계, 실제 이력 2건</h3><p>2009.10.27　추진위원회 승인<br>2019.02.27　조합설립인가</p></div>',
  '<p>확인된 날짜만 채웠습니다. 제2구역으로 바꿨을 때는 기존 날짜가 사라지고 새 구역의 이력이 보이는지 확인했습니다.</p>'
- ),'704px 1fr'),[link('지도 컴포넌트',url.mapReact),link('타임라인 화면',url.mapTimeline),link('시연 영상',url.mapVideo)],true)
+ ),'704px 1fr'),[link('지도 컴포넌트',url.mapReact),link('타임라인 화면',url.mapTimeline),link('시연 영상',url.mapVideo)])
 page(projectHeading(map),title('SEARCH STATES','검색 결과가 없을 때와 요청이 실패했을 때')+
  grid(figure(map.shots[2],'<b>이력이 없는 단계</b>마지막 14단계까지 스크롤해 기록이 없는 단계에 날짜가 표시되지 않는지 확인했습니다.'),
  figure(map.shots[3],'<b>검색 결과가 없는 경우</b>빈 결과를 받으면 이전 상세와 경계 강조를 해제합니다. 요청 실패는 별도 오류로 안내합니다.'),'1fr 1fr','tiles')+
@@ -138,7 +138,7 @@ page(projectHeading(fridge),title('RECIPE API   /   JUNIT   /   MOCKITO','소비
  [link('소비기한 테스트',url.expiry),pull('추천과 테스트','fridge',7),pull('OpenAI 연동','fridge',8),link('연동 커밋',url.recipeAI)])
 page('RESEARCH',title('CC LAB   /   2025.06 ~ 2026.12','한국통신학회 학술대회 논문 3편 제1저자')+
  `<div class="papers grow">${papers.map(r=>`<div class="paper"><a href="${r.href}">${r.date}　${r.id}</a><div><h3>${r.title}</h3><p>${r.desc}</p></div></div>`).join('')}</div>`,
- [link('서울 정비구역 지도 구현 코드',url.map)],true)
+ [link('서울 정비구역 지도 구현 코드',url.map)])
 page('LEADERSHIP',title('학생회 2025.01 ~ 2025.12   /   팀 프로젝트 2026.09','학생회에서 의견을 모으고 개발팀에서 역할을 나눴습니다')+
  grid(stack(block('의료IT공학과 학생회 부학회장','‘마음의 소통함’을 직접 기획하고 운영했습니다. 학생들이 남긴 건의를 학생회 소통부와 검토하고 해결 방법을 논의했습니다.'),
  '<p>학과 행사와 예산을 관리하고 부서별 업무를 조율했습니다. 구성원 간 갈등 조정과 대외 협력도 맡았습니다.</p>'),
@@ -147,9 +147,9 @@ page('LEADERSHIP',title('학생회 2025.01 ~ 2025.12   /   팀 프로젝트 2026
  '1fr 1fr')+
  '<div class="end row"><b>Na Yusung</b><p>나유성 / Full-Stack Developer</p></div>',
  contacts)
-module.exports=slides.map(({section,body,refs,dark,style},i)=>`
-<section class="page ${dark?'dark':''}" id="p${pad(i+1)}">
+module.exports=slides.map(({section,body,refs,style},i)=>`
+<section class="page" id="p${pad(i+1)}">
 <header><a href="#p01">NA YUSUNG</a><span>FULL-STACK PORTFOLIO</span><span>${section}</span></header>
 <main class="${style}">${body}</main>
 <footer><div class="refs">${refs.map(([text,u])=>`<a href="${u}">${text}</a>`).join('')}</div>
-<div class="pager">${i>1?'<a href="#p02">목차로</a>':''}<b>${pad(i+1)} / ${slides.length}</b></div></footer></section>`).join('\n')
+<div class="pager">${i===1?'':`<a href="#p02">${i===0?'프로젝트 목차':'목차로'}</a>`}<b>${pad(i+1)} / ${slides.length}</b></div></footer></section>`).join('\n')

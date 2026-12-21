@@ -1,15 +1,14 @@
 @page {size:1280px 720px;margin:0}
 *{box-sizing:border-box}
-html,body {margin:0;padding:0;background:#888}
-body{font-family:"Helvetica Neue",Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body {margin:0;padding:0;background:#0b0b0b}
+body{font-family:"Helvetica Neue",Arial,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",sans-serif;word-break:keep-all;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 h1,h2,h3,p,figure {margin:0}
 .page {
- --paper:#efefeb;--ink:#101010;--body:#343432;--muted:#50504d;--rule:#acaca6;--pane:#dfdfda;
+ --paper:#0b0b0b;--ink:#f2f2ef;--body:#d2d2ce;--muted:#bfbfba;--rule:#535351;--pane:#20201f;
  width:1280px;height:720px;position:relative;padding:0 60px;break-after:page;
  background:var(--paper);color:var(--ink);display:grid;grid-template-rows:63px 1fr 65px;
 }
 .page:last-child {break-after:auto}
-.dark {--paper:#0b0b0b;--ink:#f2f2ef;--body:#d2d2ce;--muted:#bfbfba;--rule:#535351;--pane:#20201f}
 header,footer,.row {display:flex;align-items:center;justify-content:space-between;gap:20px}
 header,footer,.eyebrow,.mono,.indexnum {font-size:14px;font-weight:600;letter-spacing:.055em}
 header {border-bottom:1px solid var(--rule);padding-top:8px}
@@ -49,13 +48,14 @@ figure {min-width:0}
 .between {justify-content:space-between}
 .rule {padding-top:18px;border-top:1px solid var(--rule)}
 .panel {background:var(--pane);padding:24px 27px}
-.korean {font-family:"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+.korean {font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",sans-serif}
 .cover {padding:38px 0 30px;gap:0;justify-content:space-between}
 .cover h1 {font-size:207px;line-height:.795;margin-left:-10px;font-weight:900;letter-spacing:-.042em;color:#dededb}
-.cover .row {justify-content:flex-start;gap:155px}
-.cover h2 {font-size:70px;font-weight:800;letter-spacing:-.053em}
-.cover h3 {font-size:33px;line-height:1.15;margin-top:32px}
-.cover p {font-size:25px;line-height:1.48;font-weight:550;letter-spacing:-.025em;border-top:1px solid var(--rule);padding-top:22px}
+.cover .row {justify-content:space-between;gap:48px}
+.cover .row>div {width:36%}
+.cover h2 {font-size:65px;font-weight:800;letter-spacing:-.053em}
+.cover h3 {font-size:33px;line-height:1.15;margin-top:12px}
+.cover p {font-size:31px;line-height:1.4;font-weight:650;letter-spacing:-.025em;border-top:1px solid var(--rule);padding-top:24px}
 .toc {display:grid;grid-template-columns: 1fr 1fr;gap:52px}
 .toc h2 {margin-bottom:18px}
 .toc p {font-size:18px}
@@ -95,7 +95,7 @@ figure {min-width:0}
 .tiles figcaption b {font-size:23px;color:var(--ink);display:block;margin-bottom:5px}
 .arch {border:1px solid var(--rule);padding:21px 24px}
 .arch .three {gap:12px;margin:15px 0}
-.arch .three div {background:var(--ink);color:var(--paper);font-size:20px;font-weight:700;padding:13px;text-align:center}
+.arch .three div {background:var(--pane);border:1px solid var(--rule);color:var(--ink);font-size:20px;font-weight:700;padding:13px;text-align:center}
 .arch .three small {display:block;font-weight:400;font-size:15px;margin-top:4px}
 .arch p,.compact p {font-size:18.5px}
 .stack.compact {gap:20px}
@@ -104,7 +104,7 @@ figure {min-width:0}
 .compact .panel .data td,.compact .panel .data th {padding-block:8px}
 .compact h3 {font-size:22px}
 .bar {height:24px;background:var(--ink);margin:6px 0 12px}
-.bar.after {background:#696967}
+.bar.after {background:#898986}
 .papers {display:grid;grid-template-rows:repeat(3,1fr)}
 .paper {display:grid;grid-template-columns:215px 1fr;gap:26px;align-items:center;border-top:1px solid var(--rule)}
 .paper h3 {font-size:23px}
